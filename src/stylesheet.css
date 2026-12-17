@@ -1,0 +1,16 @@
+.meeting-alerts-label {
+  max-width: 20em;
+}
+
+.meeting-alerts-title {
+  font-weight: bold;
+}
+
+.meeting-alerts-time {
+  font-feature-settings: "tnum";
+}
+
+.meeting-alerts-join {
+  border-radius: 999px;
+  padding: 6px 20px;
+}
