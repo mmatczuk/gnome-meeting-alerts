@@ -1,0 +1,31 @@
+# Meeting Alerts
+
+GNOME Shell extension that alerts you before meetings and lets you join them in one click.
+
+- The top bar shows your next meeting. Its menu lists today's meetings, with Join on the ones you can join now.
+- Before a meeting starts, a persistent notification appears with Join and Snooze, and plays a sound.
+- Meetings come from the calendars you choose in Settings, through GNOME Online Accounts.
+
+Supports GNOME Shell 51.
+
+## Install
+
+Download the zip from the latest release, then:
+
+```sh
+gnome-extensions install gnome-meeting-alerts@mmatczuk.zip
+```
+
+Log out and back in, then enable it in the Extensions app.
+
+## Develop
+
+```sh
+npm ci
+npm run lint
+npm run pack
+```
+
+`npm run lint` runs ESLint, a TypeScript check of the JavaScript, the settings schema check and [shexli](https://pypi.org/project/shexli/). It needs `uvx`, `glib-compile-schemas` and `zip`.
+
+`npm run pack` builds `dist/gnome-meeting-alerts@mmatczuk.zip`.

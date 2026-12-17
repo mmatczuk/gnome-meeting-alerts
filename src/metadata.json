@@ -1,0 +1,8 @@
+{
+  "name": "Meeting Alerts",
+  "description": "Persistent meeting alerts and one-click Join for your GNOME calendars",
+  "uuid": "gnome-meeting-alerts@mmatczuk",
+  "shell-version": ["51"],
+  "url": "https://github.com/mmatczuk/gnome-meeting-alerts",
+  "settings-schema": "org.gnome.shell.extensions.meeting-alerts"
+}

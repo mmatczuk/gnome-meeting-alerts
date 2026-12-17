@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.meeting-alerts" path="/org/gnome/shell/extensions/meeting-alerts/">
+    <key name="calendars" type="as">
+      <default>[]</default>
+      <summary>Calendars to read meetings from</summary>
+      <description>Evolution Data Server source UIDs.</description>
+    </key>
+    <key name="alert-minutes" type="i">
+      <range min="0" max="60"/>
+      <default>5</default>
+      <summary>Minutes before a meeting starts to show the alert</summary>
+    </key>
+    <key name="snooze-minutes" type="i">
+      <range min="1" max="30"/>
+      <default>1</default>
+      <summary>Minutes to snooze the alert</summary>
+    </key>
+    <key name="join-minutes" type="i">
+      <range min="0" max="60"/>
+      <default>5</default>
+      <summary>Minutes before a meeting starts when it becomes joinable</summary>
+    </key>
+    <key name="sound" type="b">
+      <default>true</default>
+      <summary>Play a sound with the alert</summary>
+    </key>
+  </schema>
+</schemalist>
