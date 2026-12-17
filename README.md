@@ -29,3 +29,5 @@ npm run pack
 `npm run lint` runs ESLint, a TypeScript check of the JavaScript, the settings schema check and [shexli](https://pypi.org/project/shexli/). It needs `uvx`, `glib-compile-schemas` and `zip`.
 
 `npm run pack` builds `dist/gnome-meeting-alerts@mmatczuk.zip`.
+
+Pushing a `v*` tag publishes a release with the zip.
