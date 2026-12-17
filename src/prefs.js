@@ -50,8 +50,16 @@ function calendarsGroup(settings, registry) {
 
 function alertsGroup(settings) {
     const group = new Adw.PreferencesGroup({title: 'Alerts'});
-    group.add(spinRow(settings, 'alert-minutes', 'Early alert', 'Minutes before a meeting starts'));
-    group.add(spinRow(settings, 'final-alert-minutes', 'Final alert', 'Minutes before a meeting starts'));
+    const early = spinRow(settings, 'alert-minutes', 'Early alert', 'Minutes before a meeting starts');
+    const final = spinRow(settings, 'final-alert-minutes', 'Final alert', 'Minutes before a meeting starts');
+    early.connect('notify::value', () => {
+        final.value = Math.min(final.value, early.value - 1);
+    });
+    final.connect('notify::value', () => {
+        early.value = Math.max(early.value, final.value + 1);
+    });
+    group.add(early);
+    group.add(final);
     group.add(spinRow(settings, 'join-minutes', 'Join early', 'Minutes before start when Join appears'));
     const sound = new Adw.SwitchRow({title: 'Sound', subtitle: 'Play a sound with the alert'});
     settings.bind('sound', sound, 'active', Gio.SettingsBindFlags.DEFAULT);
