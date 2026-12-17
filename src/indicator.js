@@ -124,7 +124,7 @@ function relative(meeting, now) {
     return minutes < 60 ? `in ${minutes} min` : `at ${clock(meeting.start)}`;
 }
 
-function clock(seconds) {
+export function clock(seconds) {
     return formatTime(new Date(seconds * 1000), {timeOnly: true}).trim();
 }
 
