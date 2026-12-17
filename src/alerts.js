@@ -3,6 +3,10 @@ import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 
 import {clock} from './indicator.js';
 
+const NONE = 0;
+const EARLY = 1;
+const FINAL = 2;
+
 export class Alerts {
     constructor(onOpen, onOpenMenu) {
         this._onOpen = onOpen;
@@ -25,12 +29,21 @@ export class Alerts {
                 this._states.delete(id);
             }
         }
-        const alertSeconds = settings.get_int('alert-minutes') * 60;
+        const earlySeconds = settings.get_int('alert-minutes') * 60;
+        const finalSeconds = settings.get_int('final-alert-minutes') * 60;
         for (const meeting of meetings) {
-            const state = this._states.get(meeting.id) ?? {snoozedUntil: 0, done: false, notification: null};
+            const state = this._states.get(meeting.id) ?? {stage: NONE, notification: null};
             this._states.set(meeting.id, state);
-            if (!state.done && !state.notification && now >= meeting.start - alertSeconds && now >= state.snoozedUntil)
+            let stage = NONE;
+            if (now >= meeting.start - finalSeconds)
+                stage = FINAL;
+            else if (now >= meeting.start - earlySeconds)
+                stage = EARLY;
+            if (stage > state.stage) {
+                state.stage = stage;
+                state.notification?.destroy(MessageTray.NotificationDestroyedReason.REPLACED);
                 this._notify(meeting, state, now, settings);
+            }
         }
     }
 
@@ -38,12 +51,11 @@ export class Alerts {
         const state = this._states.get(meeting.id);
         if (!state)
             return;
-        state.done = true;
+        state.stage = FINAL;
         state.notification?.destroy();
     }
 
     _notify(meeting, state, now, settings) {
-        const snoozeMinutes = settings.get_int('snooze-minutes');
         const notification = new MessageTray.Notification({
             source: this._getSource(),
             title: meeting.title,
@@ -52,16 +64,16 @@ export class Alerts {
             urgency: MessageTray.Urgency.CRITICAL,
             sound: settings.get_boolean('sound') ? new MessageTray.Sound(null, 'message-new-instant') : null,
         });
-        if (meeting.url)
-            notification.addAction('Join', () => this._onOpen(meeting));
-        notification.addAction(`Snooze ${snoozeMinutes} min`, () => {
-            state.snoozedUntil = Math.floor(Date.now() / 1000) + snoozeMinutes * 60;
-        });
+        if (meeting.url) {
+            notification.addAction('Join', () => {
+                state.stage = FINAL;
+                this._onOpen(meeting);
+            });
+        }
+        notification.addAction('Dismiss', () => {});
         notification.connect('activated', () => this._onOpenMenu());
-        notification.connect('destroy', (_notification, reason) => {
+        notification.connect('destroy', () => {
             state.notification = null;
-            if (reason === MessageTray.NotificationDestroyedReason.DISMISSED && state.snoozedUntil * 1000 <= Date.now())
-                state.done = true;
         });
         state.notification = notification;
         this._source.addNotification(notification);

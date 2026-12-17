@@ -9,12 +9,12 @@
     <key name="alert-minutes" type="i">
       <range min="0" max="60"/>
       <default>5</default>
-      <summary>Minutes before a meeting starts to show the alert</summary>
+      <summary>Minutes before a meeting starts to show the early alert</summary>
     </key>
-    <key name="snooze-minutes" type="i">
-      <range min="1" max="30"/>
+    <key name="final-alert-minutes" type="i">
+      <range min="0" max="60"/>
       <default>1</default>
-      <summary>Minutes to snooze the alert</summary>
+      <summary>Minutes before a meeting starts to show the final alert</summary>
     </key>
     <key name="join-minutes" type="i">
       <range min="0" max="60"/>
