@@ -30,4 +30,4 @@ npm run pack
 
 `npm run pack` builds `dist/gnome-meeting-alerts@mmatczuk.zip`.
 
-Every push to `main` publishes a release `v<number of commits>` with the zip.
+CI lints every push. Pushing a `v*` tag also publishes a release with the zip.
