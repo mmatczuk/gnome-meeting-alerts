@@ -8,6 +8,12 @@ GNOME Shell extension that alerts you before meetings and lets you join them in 
 
 Supports GNOME Shell 51.
 
+![Top bar menu with today's meetings and Join](screenshots/menu.png)
+
+![Meeting alert with Join and Snooze](screenshots/alert.png)
+
+![Settings with calendars and alert options](screenshots/settings.png)
+
 ## Install
 
 Download the zip from the latest release, then:
