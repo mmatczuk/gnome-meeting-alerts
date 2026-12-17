@@ -1,0 +1,68 @@
+import Adw from 'gi://Adw';
+import EDataServer from 'gi://EDataServer?version=1.2';
+import Gio from 'gi://Gio';
+
+import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+import {sourceRegistry} from './eds.js';
+
+export default class MeetingAlertsPreferences extends ExtensionPreferences {
+    async fillPreferencesWindow(window) {
+        const settings = this.getSettings();
+        const page = new Adw.PreferencesPage();
+        page.add(calendarsGroup(settings, await sourceRegistry(null)));
+        page.add(alertsGroup(settings));
+        window.add(page);
+    }
+}
+
+function calendarsGroup(settings, registry) {
+    const group = new Adw.PreferencesGroup({
+        title: 'Calendars',
+        description: 'Get alerts for meetings in these calendars',
+    });
+    const sources = registry.list_enabled(EDataServer.SOURCE_EXTENSION_CALENDAR);
+    if (!sources.length) {
+        group.add(new Adw.ActionRow({
+            title: 'No calendars',
+            subtitle: 'Add an account in Settings → Online Accounts',
+        }));
+        return group;
+    }
+    for (const source of sources) {
+        const uid = source.get_uid();
+        const title = source.get_display_name();
+        const account = registry.ref_source(source.get_parent())?.get_display_name() ?? '';
+        const row = new Adw.SwitchRow({
+            title,
+            subtitle: account === title ? '' : account,
+            use_markup: false,
+            active: settings.get_strv('calendars').includes(uid),
+        });
+        row.connect('notify::active', () => {
+            const uids = settings.get_strv('calendars').filter(u => u !== uid);
+            settings.set_strv('calendars', row.active ? [...uids, uid] : uids);
+        });
+        group.add(row);
+    }
+    return group;
+}
+
+function alertsGroup(settings) {
+    const group = new Adw.PreferencesGroup({title: 'Alerts'});
+    group.add(spinRow(settings, 'alert-minutes', 'Alert', 'Minutes before a meeting starts'));
+    group.add(spinRow(settings, 'snooze-minutes', 'Snooze', 'Minutes until the alert comes back'));
+    group.add(spinRow(settings, 'join-minutes', 'Join early', 'Minutes before start when Join appears'));
+    const sound = new Adw.SwitchRow({title: 'Sound', subtitle: 'Play a sound with the alert'});
+    settings.bind('sound', sound, 'active', Gio.SettingsBindFlags.DEFAULT);
+    group.add(sound);
+    return group;
+}
+
+function spinRow(settings, key, title, subtitle) {
+    const [, [min, max]] = settings.settings_schema.get_key(key).get_range().recursiveUnpack();
+    const row = Adw.SpinRow.new_with_range(min, max, 1);
+    row.set({title, subtitle});
+    settings.bind(key, row, 'value', Gio.SettingsBindFlags.DEFAULT);
+    return row;
+}
