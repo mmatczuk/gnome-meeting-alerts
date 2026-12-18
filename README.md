@@ -2,15 +2,15 @@
 
 GNOME Shell extension that alerts you before meetings and lets you join them in one click.
 
-- The top bar shows your next meeting. Its menu lists today's meetings, with Join on the ones you can join now.
-- 5 minutes and again 1 minute before a meeting starts, a persistent notification appears with Join and Dismiss, and plays a sound. Joining skips the second one.
-- Meetings come from the calendars you choose in Settings, through GNOME Online Accounts.
+- The top bar shows your next meeting from 60 minutes before it starts. Its menu lists today's meetings, with Join on the ones you can join now.
+- 5 minutes and again 1 minute before a meeting starts, a persistent notification appears with Join, and plays a sound. Joining skips the second one.
+- Meetings come from the calendars you choose in Settings, through GNOME Online Accounts. Sync Now there fetches calendar changes right away.
 
 Supports GNOME Shell 51.
 
 ![Top bar menu with today's meetings and Join](screenshots/menu.png)
 
-![Meeting alert with Join and Dismiss](screenshots/alert.png)
+![Meeting alert with Join](screenshots/alert.png)
 
 ![Settings with calendars and alert options](screenshots/settings.png)
 

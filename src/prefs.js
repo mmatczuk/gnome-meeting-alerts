@@ -12,6 +12,7 @@ export default class MeetingAlertsPreferences extends ExtensionPreferences {
         const page = new Adw.PreferencesPage();
         page.add(calendarsGroup(settings, await sourceRegistry(null)));
         page.add(alertsGroup(settings));
+        page.add(topBarGroup(settings));
         window.add(page);
     }
 }
@@ -45,6 +46,9 @@ function calendarsGroup(settings, registry) {
         });
         group.add(row);
     }
+    const sync = new Adw.ButtonRow({title: 'Sync Now'});
+    sync.connect('activated', () => settings.set_int64('sync-requested', Date.now()));
+    group.add(sync);
     return group;
 }
 
@@ -60,10 +64,16 @@ function alertsGroup(settings) {
     });
     group.add(early);
     group.add(final);
-    group.add(spinRow(settings, 'join-minutes', 'Join early', 'Minutes before start when Join appears'));
     const sound = new Adw.SwitchRow({title: 'Sound', subtitle: 'Play a sound with the alert'});
     settings.bind('sound', sound, 'active', Gio.SettingsBindFlags.DEFAULT);
     group.add(sound);
+    return group;
+}
+
+function topBarGroup(settings) {
+    const group = new Adw.PreferencesGroup({title: 'Top bar'});
+    group.add(spinRow(settings, 'bar-minutes', 'Show meeting', 'Minutes before a meeting starts'));
+    group.add(spinRow(settings, 'join-minutes', 'Show Join', 'Minutes before a meeting starts'));
     return group;
 }
 

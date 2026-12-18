@@ -21,9 +21,19 @@
       <default>5</default>
       <summary>Minutes before a meeting starts when it becomes joinable</summary>
     </key>
+    <key name="bar-minutes" type="i">
+      <range min="0" max="1440"/>
+      <default>60</default>
+      <summary>Minutes before a meeting starts to show it in the top bar</summary>
+    </key>
     <key name="sound" type="b">
       <default>true</default>
       <summary>Play a sound with the alert</summary>
+    </key>
+    <key name="sync-requested" type="x">
+      <default>0</default>
+      <summary>Time of the last Sync request</summary>
+      <description>Changing it makes the calendars sync now.</description>
     </key>
   </schema>
 </schemalist>

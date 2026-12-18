@@ -57,20 +57,22 @@ class Indicator extends PanelMenu.Button {
 
     update(meetings, now, settings) {
         const joinSeconds = settings.get_int('join-minutes') * 60;
+        const barSeconds = settings.get_int('bar-minutes') * 60;
         const configured = settings.get_strv('calendars').length > 0;
         const today = meetings.filter(m => m.start < endOfToday());
         const primary = pickPrimary(today, now, joinSeconds);
         const joinable = m => Boolean(m.url) && now >= m.start - joinSeconds;
         const rest = today.filter(m => m !== primary);
+        const shown = primary && primary.start - now <= barSeconds ? primary : null;
 
-        const rendered = JSON.stringify([configured, primary, rest, today.map(joinable), primary && relative(primary, now)]);
+        const rendered = JSON.stringify([configured, primary, rest, today.map(joinable), primary && relative(primary, now), Boolean(shown)]);
         if (rendered === this._rendered)
             return;
         this._rendered = rendered;
         this._primary = primary;
 
         this._icon.icon_name = primary && joinable(primary) ? JOIN_ICON : CALENDAR_ICON;
-        this._label.text = configured ? label(primary, now) : 'Choose calendars';
+        this._label.text = configured ? label(shown, now) : 'Choose calendars';
         this._label.visible = this._label.text !== '';
 
         this._title.text = configured ? primary?.title ?? 'No more meetings today' : 'Choose calendars to get alerts';

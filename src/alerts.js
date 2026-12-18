@@ -70,7 +70,6 @@ export class Alerts {
                 this._onOpen(meeting);
             });
         }
-        notification.addAction('Dismiss', () => {});
         notification.connect('activated', () => this._onOpenMenu());
         notification.connect('destroy', () => {
             state.notification = null;
