@@ -12,7 +12,7 @@ Supports GNOME Shell 51.
 
 ![Meeting alert with Join](screenshots/alert.png)
 
-![Settings with calendars and alert options](screenshots/settings.png)
+![Settings with calendars, Sync Now, alert and top bar options](screenshots/settings.png)
 
 ## Install
 
